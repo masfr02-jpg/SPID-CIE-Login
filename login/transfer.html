@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruppo BCC Iccrea – Trasferimento File</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <img src="/login/img/logo-iccrea.svg" alt="Gruppo BCC Iccrea" class="topbar-logo">
+            <nav class="topbar-nav">
+                <a href="mylogin.html" class="btn-logout" style="border-color:rgba(255,255,255,0.5);">&#8592; Dashboard</a>
+                <a href="login.html"
+                   onclick="sessionStorage.removeItem('iccrea_auth')"
+                   class="btn-logout">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main class="dashboard-main">
+
+        <div class="page-header">
+            <h1>Trasferimento File</h1>
+            <p>Invia documenti e file in modo sicuro verso i servizi del Gruppo BCC Iccrea.</p>
+        </div>
+
+        <!-- Upload section -->
+        <div class="card">
+            <h2>Carica un file</h2>
+            <div class="alert alert--info">
+                I file accettati sono: <strong>PDF, XLSX, CSV, XML, P7M</strong>. Dimensione massima: <strong>20 MB</strong>.
+            </div>
+
+            <form onsubmit="handleUpload(event)" id="upload-form">
+
+                <div class="form-group">
+                    <label for="dest-service">Servizio destinatario</label>
+                    <select id="dest-service">
+                        <option value="">-- Seleziona servizio --</option>
+                        <option value="contabilita">Contabilità</option>
+                        <option value="compliance">Compliance &amp; Antiriciclaggio</option>
+                        <option value="crediti">Gestione Crediti</option>
+                        <option value="tesoreria">Tesoreria</option>
+                        <option value="risorse">Risorse Umane</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>File da caricare</label>
+                    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                        <div class="drop-zone-icon">&#128196;</div>
+                        <p id="drop-zone-text">Trascina qui il file oppure <strong>clicca per sfogliare</strong></p>
+                        <input type="file" id="file-input" accept=".pdf,.xlsx,.csv,.xml,.p7m"
+                               onchange="onFileSelected(this)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="note">Note (opzionale)</label>
+                    <textarea id="note" placeholder="Inserisci eventuali note per il destinatario..."></textarea>
+                </div>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn-primary" id="upload-btn" disabled>Invia file</button>
+                    <button type="button" class="btn-secondary" onclick="resetForm()">Cancella</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Transfer history -->
+        <div class="card">
+            <h2>Storico trasferimenti</h2>
+            <table class="activity-table">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Nome file</th>
+                        <th>Destinatario</th>
+                        <th>Dimensione</th>
+                        <th>Stato</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>22/06/2026 09:15</td>
+                        <td>bilancio_maggio_2026.pdf</td>
+                        <td>Contabilità</td>
+                        <td>1,2 MB</td>
+                        <td><span class="status-badge status-badge--success">Consegnato</span></td>
+                    </tr>
+                    <tr>
+                        <td>19/06/2026 14:32</td>
+                        <td>export_ade_giugno.xml</td>
+                        <td>Compliance &amp; Antiriciclaggio</td>
+                        <td>340 KB</td>
+                        <td><span class="status-badge status-badge--success">Consegnato</span></td>
+                    </tr>
+                    <tr>
+                        <td>10/06/2026 11:08</td>
+                        <td>contratto_firmato.p7m</td>
+                        <td>Gestione Crediti</td>
+                        <td>580 KB</td>
+                        <td><span class="status-badge status-badge--warning">In elaborazione</span></td>
+                    </tr>
+                    <tr>
+                        <td>03/06/2026 16:45</td>
+                        <td>report_q1_2026.xlsx</td>
+                        <td>Tesoreria</td>
+                        <td>2,1 MB</td>
+                        <td><span class="status-badge status-badge--error">Errore</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 Gruppo BCC Iccrea &mdash; Area Riservata &mdash; <a href="#">Privacy</a> &mdash; <a href="#">Note Legali</a></p>
+    </footer>
+
+    <script>
+        // Drag & drop wiring
+        const dropZone = document.getElementById('drop-zone');
+
+        dropZone.addEventListener('dragover', e => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file) applyFile(file);
+        });
+
+        function onFileSelected(input) {
+            if (input.files && input.files[0]) {
+                applyFile(input.files[0]);
+            }
+        }
+
+        function applyFile(file) {
+            document.getElementById('drop-zone-text').innerHTML =
+                '<strong>' + file.name + '</strong> (' + formatSize(file.size) + ') &mdash; <span style="color:#276749">&#10003; Pronto per l\'invio</span>';
+            document.getElementById('upload-btn').disabled = false;
+        }
+
+        function formatSize(bytes) {
+            if (bytes < 1024)        return bytes + ' B';
+            if (bytes < 1048576)     return (bytes / 1024).toFixed(0) + ' KB';
+            return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+
+        function handleUpload(e) {
+            e.preventDefault();
+            const service = document.getElementById('dest-service').value;
+            if (!service) {
+                alert('Seleziona il servizio destinatario prima di procedere.');
+                return;
+            }
+            const btn = document.getElementById('upload-btn');
+            btn.disabled  = true;
+            btn.textContent = 'Invio in corso...';
+            setTimeout(() => {
+                alert('File inviato con successo! Riceverai una conferma via e-mail.');
+                resetForm();
+            }, 1500);
+        }
+
+        function resetForm() {
+            document.getElementById('upload-form').reset();
+            document.getElementById('drop-zone-text').innerHTML =
+                'Trascina qui il file oppure <strong>clicca per sfogliare</strong>';
+            document.getElementById('upload-btn').disabled  = true;
+            document.getElementById('upload-btn').textContent = 'Invia file';
+        }
+    </script>
+</body>
+</html>

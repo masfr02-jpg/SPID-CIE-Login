@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruppo BCC Iccrea – Il mio Profilo</title>
+    <link rel="stylesheet" href="style-dashboard.css">
+</head>
+<body>
+
+    <!-- ===== Top navigation bar ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <img src="/login/img/logo-iccrea.svg" alt="Gruppo BCC Iccrea" class="topbar-logo">
+            <nav class="topbar-nav">
+                <a href="mylogin.html" class="btn-logout" style="border-color:rgba(255,255,255,0.5);">&#8592; Dashboard</a>
+                <a href="login.html"
+                   onclick="sessionStorage.removeItem('iccrea_auth')"
+                   class="btn-logout">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Main content ===== -->
+    <main class="dashboard-main">
+
+        <div class="page-header">
+            <h1>Il mio Profilo</h1>
+            <p>Visualizza e aggiorna le tue informazioni personali e le impostazioni di sicurezza.</p>
+        </div>
+
+        <!-- Dati Anagrafici -->
+        <div class="card">
+            <h2>Dati Anagrafici</h2>
+            <div class="field-grid">
+                <div class="field-item">
+                    <label>Nome</label>
+                    <span>Mario</span>
+                </div>
+                <div class="field-item">
+                    <label>Cognome</label>
+                    <span>Rossi</span>
+                </div>
+                <div class="field-item">
+                    <label>Codice Fiscale</label>
+                    <span>RSSMRA80A01H501Z</span>
+                </div>
+                <div class="field-item">
+                    <label>Data di nascita</label>
+                    <span>01/01/1980</span>
+                </div>
+                <div class="field-item">
+                    <label>Comune di residenza</label>
+                    <span>Roma (RM)</span>
+                </div>
+                <div class="field-item">
+                    <label>Indirizzo</label>
+                    <span>Via delle Cooperative, 12</span>
+                </div>
+                <div class="field-item">
+                    <label>CAP</label>
+                    <span>00185</span>
+                </div>
+                <div class="field-item">
+                    <label>Metodo di accesso</label>
+                    <span>SPID / CIE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contatti -->
+        <div class="card">
+            <h2>Contatti</h2>
+            <div class="alert alert--info">
+                Per aggiornare i tuoi contatti contatta la tua filiale oppure utilizza il form sottostante.
+            </div>
+            <div class="field-grid" style="margin-bottom:1.5rem;">
+                <div class="field-item">
+                    <label>E-mail</label>
+                    <span>mario.rossi@example.it</span>
+                </div>
+                <div class="field-item">
+                    <label>Telefono</label>
+                    <span>+39 333 1234567</span>
+                </div>
+                <div class="field-item">
+                    <label>PEC</label>
+                    <span>mario.rossi@pec.example.it</span>
+                </div>
+            </div>
+
+            <form onsubmit="handleSaveContacts(event)">
+                <div class="form-group">
+                    <label for="new-email">Nuova e-mail</label>
+                    <input type="email" id="new-email" placeholder="esempio@dominio.it">
+                </div>
+                <div class="form-group">
+                    <label for="new-phone">Nuovo numero di telefono</label>
+                    <input type="tel" id="new-phone" placeholder="+39 3XX XXXXXXX">
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn-primary">Salva modifiche</button>
+                    <button type="button" class="btn-secondary" onclick="window.location.href='mylogin.html'">Annulla</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Sicurezza -->
+        <div class="card">
+            <h2>Sicurezza</h2>
+            <div class="field-grid">
+                <div class="field-item">
+                    <label>Ultimo accesso</label>
+                    <span>23/06/2026 – 14:10</span>
+                </div>
+                <div class="field-item">
+                    <label>Autenticazione a 2 fattori</label>
+                    <span><span class="status-badge status-badge--success">Attiva</span></span>
+                </div>
+                <div class="field-item">
+                    <label>Notifiche di accesso</label>
+                    <span><span class="status-badge status-badge--success">Abilitate</span></span>
+                </div>
+                <div class="field-item">
+                    <label>Dispositivi autorizzati</label>
+                    <span>3 dispositivi</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2026 Gruppo BCC Iccrea &mdash; Area Riservata &mdash; <a href="#">Privacy</a> &mdash; <a href="#">Note Legali</a></p>
+    </footer>
+
+    <script>
+        function handleSaveContacts(e) {
+            e.preventDefault();
+            const email = document.getElementById('new-email').value;
+            const phone = document.getElementById('new-phone').value;
+            if (!email && !phone) {
+                alert('Inserisci almeno un campo da aggiornare.');
+                return;
+            }
+            alert('Richiesta di aggiornamento inviata. Riceverai una conferma via e-mail.');
+        }
+    </script>
+</body>
+</html>

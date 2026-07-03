@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-spid-login-deployment
+  labels:
+    app: my-spid-login
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-spid-login
+  template:
+    metadata:
+      labels:
+        app: my-spid-login
+    spec:
+      containers:
+      - name: apache-container
+        image: masfr02/my-spid-login-page:v3.1
+        ports:
+        - containerPort: 80

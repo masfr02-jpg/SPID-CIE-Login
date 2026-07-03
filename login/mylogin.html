@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruppo BCC Iccrea - Accesso Riservato</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Accedi button reuses .btn-gov from style.css but needs a color */
+        .btn-accedi {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #003594;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.9rem 2.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            min-width: 220px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 53, 148, 0.25);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            font-family: inherit;
+        }
+        .btn-accedi:hover  { background-color: #005eb8; }
+        .btn-accedi:active { transform: scale(0.98); }
+
+        .welcome-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+        .welcome-card h2 {
+            color: #1a202c;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .welcome-card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .welcome-card .info-note {
+            background-color: #f0f7ff;
+            border-left: 4px solid #62b5e5;
+            padding: 0.8rem 1rem;
+            font-size: 0.88rem;
+            color: #003594;
+            border-radius: 0 4px 4px 0;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="logo-wrapper">
+            <img src="/login/img/logo-iccrea.svg" alt="Gruppo BCC Iccrea" class="brand-logo">
+        </div>
+
+        <div class="login-card">
+            <div class="welcome-card">
+                <h2>Accesso all'Area Riservata</h2>
+                <p>
+                    Benvenuto nel portale di Home Banking del Gruppo BCC Iccrea.<br>
+                    Premi il bottone sottostante per autenticarti con SPID o CIE.
+                </p>
+
+                <div class="info-note">
+                    Per accedere sono necessarie credenziali digitali SPID o CIE (Carta d'Identità Elettronica).
+                </div>
+
+                <button id="btn-accedi" class="btn-accedi">Accedi</button>
+            </div>
+
+            <div class="login-footer">
+                <p>Non hai credenziali digitali? <a href="https://www.spid.gov.it/" target="_blank" rel="noopener">Richiedi SPID</a> o <a href="https://www.cartaidentita.interno.gov.it/" target="_blank" rel="noopener">scopri la CIE</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Forward the entire query string to login.html so that script.js
+        // can pick up x-flow-state, X-CLIENT-TRANSACTION-ID, x-service-baseurl,
+        // x-mfa-username-obfs, ui_locales, failureCallbackURLBase64 and pass
+        // them as headers to Step 1 (/auth/v1/authenticate).
+        document.getElementById('btn-accedi').addEventListener('click', function () {
+            window.location.href = 'login.html' + window.location.search;
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-spid-login-service
+spec:
+  type: ClusterIP # Changed from LoadBalancer
+  selector:
+    app: my-spid-login
+  ports:
+    - protocol: TCP
+      port: 80       # The port the Ingress will target
+      targetPort: 80 # The port your Apache container listens on

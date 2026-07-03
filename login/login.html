@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gruppo BCC Iccrea - Accesso Riservato</title>
+
+    <!-- Load spid-button style and font -->
+    <link rel="stylesheet" href="css/spid-sp-access-button.min.css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/spid-sp-access-button.min.js"></script>
+    <!-- Add only if you want load remotally the idps list -->
+    <script src="./js/spid-idps.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-wrapper">
+            <!--img src="logo-iccrea.svg" alt="Gruppo BCC Iccrea" class="brand-logo" onerror="this.src='https://placehold.co/250x70?text=BCC+Iccrea'"-->
+            <img src="/login/img/logo-iccrea.svg" alt="Gruppo BCC Iccrea" class="brand-logo">
+        </div>
+
+        <div class="login-card">
+            <div class="tabs-nav">
+                <button class="tab-link active" onclick="openTab(event, 'tab-spid')">SPID</button>
+                <button class="tab-link" onclick="openTab(event, 'tab-cie')">CIE</button>
+            </div>
+
+            <div class="tabs-content-wrapper">
+                
+                <div id="tab-spid" class="tab-content active">
+                    <div class="tab-body">
+                        <h3>Sistema Pubblico di Identità Digitale</h3>
+                        <p>Utilizza la tua identità digitale unica per accedere in modo sicuro ai servizi del Gruppo.</p>
+                        <p class="info-note">Seleziona il pulsante sottostante per scegliere il tuo gestore credenziali.</p>
+                        
+                        <div class="action-zone">
+                            <!--a href="#" class="italia-it-button italia-it-button-size-m button-spid" spid-idp-button="#spid-idp-button-medium-get" aria-haspopup="true" aria-expanded="false">
+    <span class="italia-it-button-icon">
+        <img src="img/spid-ico-circle-bb.svg" onerror="this.src='img/spid-ico-circle-bb.png'; this.onerror=null;" alt=""/> 
+    </span>
+    <span class="italia-it-button-text"> Entra con SPID </span>
+    </a>
+    <div id="spid-idp-button-medium-get" class="spid-idp-button spid-idp-button-tip spid-idp-button-relative">
+        <ul id="spid-idp-list-medium-root-get" class="spid-idp-button-menu" aria-labelledby="spid-idp" data-spid-remote>
+            <li><a class="dropdown-item" href="https://www.spid.gov.it">Maggiori informazioni</a></li>
+            <li><a class="dropdown-item" href="https://www.spid.gov.it/richiedi-spid">Non hai SPID?</a></li>
+            <li><a class="dropdown-item" href="https://www.spid.gov.it/serve-aiuto">Serve aiuto?</a></li>
+        </ul> 
+    </div-->
+
+        <a href="#" class="italia-it-button italia-it-button-size-m button-spid" spid-idp-button="#spid-idp-button-medium-get" aria-haspopup="true" aria-expanded="false">
+        <span class="italia-it-button-icon"><img src="img/spid-ico-circle-bb.svg" onerror="this.src='img/spid-ico-circle-bb.png'; this.onerror=null;" alt="" /></span>
+        <span class="italia-it-button-text">Entra con SPID</span>
+    </a>
+    <div id="spid-idp-button-medium-get" class="spid-idp-button spid-idp-button-tip spid-idp-button-relative">
+        <ul id="spid-idp-list-medium-root-get" class="spid-idp-button-menu" data-spid-remote aria-labelledby="spid-idp">
+            <li><a class="dropdown-item" href="https://www.spid.gov.it">Maggiori informazioni</a></li>
+            <li><a class="dropdown-item" href="https://www.spid.gov.it/richiedi-spid">Non hai SPID?</a></li>
+            <li><a class="dropdown-item" href="https://www.spid.gov.it/serve-aiuto">Serve aiuto?</a></li>
+        </ul>
+    </div>
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-cie" class="tab-content">
+                    <div class="tab-body">
+                        <h3>Carta d'Identità Elettronica</h3>
+                        <p>Accedi utilizzando il microchip della tua Carta d'Identità Elettronica tramite lettore hardware o l'app mobile CieID.</p>
+                        <p class="info-note">Tieni a portata di mano il PIN di 8 cifre associato alla tua carta.</p>
+                        
+                        <div class="action-zone">
+                            <a id="btn-cie" href="javascript:void(0)" class="italia-it-button italia-it-button-size-m button-cie">
+                                <span class="italia-it-button-icon">
+                                    <img src="img/logo-cie.svg" onerror="this.src='img/logo-cie.png'; this.onerror=null;" alt="" />
+                                </span>
+                                <span class="italia-it-button-text">Entra con CIE</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="login-footer">
+                <p>Non hai credenziali digitali? <a href="https://www.spid.gov.it/" target="_blank" rel="noopener">Richiedi SPID</a> o <a href="https://www.cartaidentita.interno.gov.it/" target="_blank" rel="noopener">scopri la CIE</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loader-overlay">
+        <div class="loader-box">
+            <div class="loader-spinner"></div>
+            <p id="loader-message">Elaborazione in corso...</p>
+        </div>
+    </div>
+
+    <!-- Error banner -->
+    <div id="error-message" class="error-banner" role="alert"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

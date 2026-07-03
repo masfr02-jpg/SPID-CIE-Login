@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Iccrea Home Banking</display-name>
+    <description>Applicazione demo home banking Gruppo BCC Iccrea</description>
+
+    <!-- Default welcome file -->
+    <welcome-file-list>
+        <welcome-file>login.html</welcome-file>
+    </welcome-file-list>
+
+    <!--
+        Security: prevent directory listing.
+        Tomcat's DefaultServlet has listings disabled by default;
+        the explicit init-param below makes the intent clear.
+    -->
+    <servlet>
+        <servlet-name>default</servlet-name>
+        <servlet-class>org.apache.catalina.servlets.DefaultServlet</servlet-class>
+        <init-param>
+            <param-name>listings</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- Session timeout: 30 minutes -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>  <!-- set to true in production (HTTPS) -->
+        </cookie-config>
+    </session-config>
+
+    <!-- Friendly error pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/login.html</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/login.html</location>
+    </error-page>
+
+</web-app>

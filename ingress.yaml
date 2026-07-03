@@ -1,0 +1,42 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    meta.helm.sh/release-name: sampleapp
+    meta.helm.sh/release-namespace: sampleapp
+    nginx.ingress.kubernetes.io/proxy-body-size: 50m
+    nginx.ingress.kubernetes.io/proxy-buffer-size: 128k
+    nginx.ingress.kubernetes.io/proxy-buffers-number: "4"
+    nginx.ingress.kubernetes.io/proxy-busy-buffers-size: 256k
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+  generation: 1
+  labels:
+    app.kubernetes.io/component: sampleapp
+    app.kubernetes.io/instance: sampleapp
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-spid-login
+    app.kubernetes.io/part-of: ssp-sample-app
+  name: my-spid-login-ingress
+  namespace: sampleapp
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: sampleapp.example.it
+    http:
+      paths:
+      - backend:
+          service:
+            name: my-spid-login-service
+            port:
+              number: 80
+        path: /login/
+        pathType: Prefix
+  tls:
+  - hosts:
+    - sampleapp.example.it
+    secretName: sampleapp-general-tls
+status:
+  loadBalancer:
+    ingress:
+    - ip: 192.168.64.3
